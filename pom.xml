@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.paymos</groupId>
+  <artifactId>xwiki-macro-paymos</artifactId>
+  <version>1.0.0</version>
+  <packaging>xar</packaging>
+
+  <name>Paymos Crypto Payments Macro</name>
+  <description>Official XWiki rendering macro extension for Paymos crypto payments. Embed accessible checkout links, payment buttons, and light/dark payment cards accepting 4 stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT across 13 mainnet networks with pricing in 45 ISO 4217 fiat currencies or crypto assets.</description>
+  <url>https://paymos.io/docs/overview</url>
+  <inceptionYear>2026</inceptionYear>
+
+  <organization>
+    <name>Paymos Labs</name>
+    <url>https://paymos.io</url>
+  </organization>
+
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <id>paymos-dev</id>
+      <name>Alex Volkov</name>
+      <email>alex@paymos.io</email>
+      <organization>Paymos Labs</organization>
+      <organizationUrl>https://paymos.io</organizationUrl>
+      <roles>
+        <role>Maintainer</role>
+      </roles>
+    </developer>
+  </developers>
+
+  <scm>
+    <connection>scm:git:https://github.com/Paymos-labs/xwiki-paymos.git</connection>
+    <developerConnection>scm:git:https://github.com/Paymos-labs/xwiki-paymos.git</developerConnection>
+    <url>https://github.com/Paymos-labs/xwiki-paymos</url>
+    <tag>v1.0.0</tag>
+  </scm>
+
+  <issueManagement>
+    <system>GitHub Issues</system>
+    <url>https://github.com/Paymos-labs/xwiki-paymos/issues</url>
+  </issueManagement>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>17</maven.compiler.release>
+    <xwiki.version>15.10.12</xwiki.version>
+    <xwiki.extension.name>Paymos Crypto Payments Macro</xwiki.extension.name>
+    <xwiki.extension.category>macro</xwiki.extension.category>
+    <xwiki.extension.website>https://paymos.io/docs/overview</xwiki.extension.website>
+    <xwiki.extension.components>org.xwiki.rendering.macro.Macro/paymos</xwiki.extension.components>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>xwiki-releases</id>
+      <name>XWiki Releases Repository</name>
+      <url>https://nexus.xwiki.org/nexus/content/groups/public</url>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+
+  <pluginRepositories>
+    <pluginRepository>
+      <id>xwiki-releases</id>
+      <name>XWiki Releases Repository</name>
+      <url>https://nexus.xwiki.org/nexus/content/groups/public</url>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </pluginRepository>
+  </pluginRepositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.velocity</groupId>
+      <artifactId>velocity-engine-core</artifactId>
+      <version>2.4</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.velocity.tools</groupId>
+      <artifactId>velocity-tools-generic</artifactId>
+      <version>3.1</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.11.4</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+      <version>2.0.16</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <extensions>
+      <extension>
+        <groupId>org.xwiki.commons</groupId>
+        <artifactId>xwiki-commons-tool-xar-handlers</artifactId>
+        <version>${xwiki.version}</version>
+      </extension>
+    </extensions>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>3.3.1</version>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-install-plugin</artifactId>
+        <version>3.1.3</version>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-deploy-plugin</artifactId>
+        <version>3.1.3</version>
+      </plugin>
+
+      <plugin>
+        <groupId>org.xwiki.commons</groupId>
+        <artifactId>xwiki-commons-tool-xar-plugin</artifactId>
+        <version>${xwiki.version}</version>
+        <configuration>
+          <contentPages>
+            <contentPage>.*[/\\]Paymos[/\\]WebHome\.xml</contentPage>
+          </contentPages>
+          <translatablePages>
+            <translatablePage>.*[/\\].*Translations\.xml</translatablePage>
+          </translatablePages>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

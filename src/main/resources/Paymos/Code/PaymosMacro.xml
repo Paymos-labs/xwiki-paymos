@@ -1,0 +1,1640 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xwikidoc version="1.5" reference="Paymos.Code.PaymosMacro" locale="">
+  <web>Paymos.Code</web>
+  <name>PaymosMacro</name>
+  <language/>
+  <defaultLanguage/>
+  <translation>0</translation>
+  <creator>xwiki:XWiki.Admin</creator>
+  <parent>Paymos.WebHome</parent>
+  <author>xwiki:XWiki.Admin</author>
+  <contentAuthor>xwiki:XWiki.Admin</contentAuthor>
+  <version>1.1</version>
+  <title>Paymos Crypto Payment Macro</title>
+  <comment/>
+  <minorEdit>false</minorEdit>
+  <syntaxId>xwiki/2.1</syntaxId>
+  <hidden>true</hidden>
+  <content>This page defines the {{code}}paymos{{/code}} wiki macro and its scoped stylesheet extension. See [[Paymos.WebHome]] for usage examples and documentation.</content>
+  <object>
+    <name>Paymos.Code.PaymosMacro</name>
+    <number>0</number>
+    <className>XWiki.StyleSheetExtension</className>
+    <guid>6a7c9e21-8b4f-4d1a-9f30-1c2e4b5a7d01</guid>
+    <class>
+      <name>XWiki.StyleSheetExtension</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <cache>
+        <cache>0</cache>
+        <defaultValue>long</defaultValue>
+        <disabled>0</disabled>
+        <displayType>select</displayType>
+        <freeText>forbidden</freeText>
+        <largeStorage>0</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>cache</name>
+        <number>5</number>
+        <prettyName>Caching policy</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator> </separator>
+        <separators>|, </separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>long|short|default|forbid</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </cache>
+      <code>
+        <contenttype>PureText</contenttype>
+        <disabled>0</disabled>
+        <editor>PureText</editor>
+        <name>code</name>
+        <number>2</number>
+        <prettyName>Code</prettyName>
+        <restricted>0</restricted>
+        <rows>20</rows>
+        <size>50</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </code>
+      <contentType>
+        <cache>0</cache>
+        <disabled>0</disabled>
+        <displayType>select</displayType>
+        <freeText>forbidden</freeText>
+        <largeStorage>0</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>contentType</name>
+        <number>6</number>
+        <prettyName>Content Type</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator> </separator>
+        <separators>|, </separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>CSS|LESS</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </contentType>
+      <name>
+        <disabled>0</disabled>
+        <name>name</name>
+        <number>1</number>
+        <prettyName>Name</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </name>
+      <parse>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType>yesno</displayType>
+        <name>parse</name>
+        <number>4</number>
+        <prettyName>Parse content</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </parse>
+      <use>
+        <cache>0</cache>
+        <disabled>0</disabled>
+        <displayType>select</displayType>
+        <freeText>forbidden</freeText>
+        <largeStorage>0</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>use</name>
+        <number>3</number>
+        <prettyName>Use this extension</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator> </separator>
+        <separators>|, </separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>currentPage|onDemand|always</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </use>
+    </class>
+    <property>
+      <cache>long</cache>
+    </property>
+    <property>
+      <code>/* Paymos Crypto Payments Macro — Scoped Styles v1.0.0 */
+
+.paymos-theme-light {
+  --paymos-accent: #c2410c;
+  --paymos-accent-hover: #9a3412;
+  --paymos-accent-text: #ffffff;
+  --paymos-btn-amount-bg: rgba(0, 0, 0, 0.22);
+  --paymos-surface: #ffffff;
+  --paymos-border: #e5e7eb;
+  --paymos-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 18px rgba(15, 23, 42, 0.05);
+  --paymos-text: #111827;
+  --paymos-muted: #4b5563;
+  --paymos-pill-bg: #fff1eb;
+  --paymos-pill-text: #9a3412;
+  --paymos-link: #b53808;
+  --paymos-link-hover: #9a3412;
+  --paymos-divider: #f3f4f6;
+}
+
+.paymos-theme-dark {
+  --paymos-accent: #ff6b35;
+  --paymos-accent-hover: #ff8552;
+  --paymos-accent-text: #111827;
+  --paymos-btn-amount-bg: rgba(255, 255, 255, 0.25);
+  --paymos-surface: #141923;
+  --paymos-border: #2a3342;
+  --paymos-shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
+  --paymos-text: #f3f4f6;
+  --paymos-muted: #cbd5e1;
+  --paymos-pill-bg: #2d1f1b;
+  --paymos-pill-text: #ffb499;
+  --paymos-link: #ff9f7a;
+  --paymos-link-hover: #ffb499;
+  --paymos-divider: #222a38;
+}
+
+.paymos-link {
+  color: var(--paymos-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.paymos-link:hover,
+.paymos-link:focus-visible {
+  color: var(--paymos-link-hover);
+}
+
+.paymos-btn-wrap {
+  display: inline-block;
+  margin: 0.25rem 0;
+  vertical-align: middle;
+}
+
+.paymos-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  padding: 0.72rem 1.25rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--paymos-accent);
+  color: var(--paymos-accent-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: 0 10px 22px -14px rgba(194, 65, 12, 0.55);
+}
+
+.paymos-btn:visited {
+  color: var(--paymos-accent-text);
+}
+
+.paymos-btn:hover {
+  background: var(--paymos-accent-hover);
+  color: var(--paymos-accent-text);
+  text-decoration: none;
+}
+
+.paymos-btn:focus-visible {
+  outline: 2px solid var(--paymos-accent);
+  outline-offset: 3px;
+}
+
+.paymos-btn-block {
+  display: flex;
+  width: 100%;
+}
+
+.paymos-btn-amount {
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: var(--paymos-btn-amount-bg);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.paymos-btn-meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.paymos-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 28rem;
+  margin: 1rem 0;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--paymos-border);
+  border-radius: 16px;
+  background: var(--paymos-surface);
+  color: var(--paymos-text);
+  box-shadow: var(--paymos-shadow);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: left;
+}
+
+.paymos-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.paymos-card-brand {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--paymos-muted);
+}
+
+.paymos-card-pill {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: var(--paymos-pill-bg);
+  color: var(--paymos-pill-text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.paymos-card-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0.5rem;
+  color: var(--paymos-text);
+}
+
+.paymos-card-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.paymos-card-currency {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--paymos-muted);
+}
+
+.paymos-card-description {
+  margin: 0.35rem 0 1rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--paymos-muted);
+}
+
+.paymos-card-action {
+  margin-top: 0.85rem;
+}
+
+.paymos-card-footer {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--paymos-divider);
+}
+
+.paymos-card-assets {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--paymos-muted);
+}
+
+.paymos-error {
+  margin: 0.75rem 0;
+}
+
+span.paymos-error {
+  display: inline-block;
+  margin: 0.15rem 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paymos-btn {
+    transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .paymos-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .paymos-btn:active {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .paymos-card {
+    padding: 1rem 1.05rem;
+  }
+
+  .paymos-card-value {
+    font-size: 1.45rem;
+  }
+}
+</code>
+    </property>
+    <property>
+      <contentType>CSS</contentType>
+    </property>
+    <property>
+      <name>Paymos Crypto Payment Macro Styles</name>
+    </property>
+    <property>
+      <parse>0</parse>
+    </property>
+    <property>
+      <use>onDemand</use>
+    </property>
+  </object>
+  <object>
+    <name>Paymos.Code.PaymosMacro</name>
+    <number>0</number>
+    <className>XWiki.WikiMacroClass</className>
+    <guid>6a7c9e21-8b4f-4d1a-9f30-1c2e4b5a7d02</guid>
+    <class>
+      <name>XWiki.WikiMacroClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <async_cached>
+        <defaultValue>0</defaultValue>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType/>
+        <name>async_cached</name>
+        <number>13</number>
+        <prettyName>Cached</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </async_cached>
+      <async_context>
+        <cache>0</cache>
+        <disabled>0</disabled>
+        <displayType>select</displayType>
+        <freeText>forbidden</freeText>
+        <largeStorage>0</largeStorage>
+        <multiSelect>1</multiSelect>
+        <name>async_context</name>
+        <number>14</number>
+        <prettyName>Context elements</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>, </separator>
+        <separators>|, </separators>
+        <size>5</size>
+        <unmodifiable>0</unmodifiable>
+        <values>action=Action|doc.reference=Document|icon.theme=Icon theme|locale=Language|rendering.defaultsyntax=Default syntax|rendering.restricted=Restricted|rendering.targetsyntax=Target syntax|request.base=Request base URL|request.cookies|request.headers|request.parameters=Request parameters|request.url=Request URL|request.wiki=Request wiki|user=User|wiki=Wiki</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </async_context>
+      <async_enabled>
+        <defaultValue>0</defaultValue>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType/>
+        <name>async_enabled</name>
+        <number>12</number>
+        <prettyName>Asynchronous rendering</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </async_enabled>
+      <code>
+        <disabled>0</disabled>
+        <editor>Text</editor>
+        <name>code</name>
+        <number>10</number>
+        <prettyName>Macro code</prettyName>
+        <restricted>0</restricted>
+        <rows>20</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </code>
+      <contentDescription>
+        <contenttype>PureText</contenttype>
+        <disabled>0</disabled>
+        <editor>PureText</editor>
+        <name>contentDescription</name>
+        <number>9</number>
+        <prettyName>Content description (Not applicable for "No content" type)</prettyName>
+        <restricted>0</restricted>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </contentDescription>
+      <contentJavaType>
+        <cache>0</cache>
+        <defaultValue>Unknown</defaultValue>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>allowed</freeText>
+        <largeStorage>1</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>contentJavaType</name>
+        <number>8</number>
+        <picker>1</picker>
+        <prettyName>Macro content type</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>Unknown|Wiki</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </contentJavaType>
+      <contentType>
+        <cache>0</cache>
+        <disabled>0</disabled>
+        <displayType>select</displayType>
+        <freeText>forbidden</freeText>
+        <largeStorage>0</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>contentType</name>
+        <number>7</number>
+        <prettyName>Macro content availability</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>Optional|Mandatory|No content</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </contentType>
+      <defaultCategories>
+        <cache>0</cache>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>forbidden</freeText>
+        <largeStorage>0</largeStorage>
+        <multiSelect>1</multiSelect>
+        <name>defaultCategories</name>
+        <number>4</number>
+        <prettyName>Default categories</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator> </separator>
+        <separators>|, </separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values/>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </defaultCategories>
+      <description>
+        <contenttype>PureText</contenttype>
+        <disabled>0</disabled>
+        <editor>PureText</editor>
+        <name>description</name>
+        <number>3</number>
+        <prettyName>Macro description</prettyName>
+        <restricted>0</restricted>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </description>
+      <id>
+        <disabled>0</disabled>
+        <name>id</name>
+        <number>1</number>
+        <prettyName>Macro id</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </id>
+      <name>
+        <disabled>0</disabled>
+        <name>name</name>
+        <number>2</number>
+        <prettyName>Macro name</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </name>
+      <priority>
+        <disabled>0</disabled>
+        <name>priority</name>
+        <number>11</number>
+        <numberType>integer</numberType>
+        <prettyName>Priority</prettyName>
+        <size>10</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.NumberClass</classType>
+      </priority>
+      <supportsInlineMode>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType>yesno</displayType>
+        <name>supportsInlineMode</name>
+        <number>5</number>
+        <prettyName>Supports inline mode</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </supportsInlineMode>
+      <visibility>
+        <cache>0</cache>
+        <disabled>0</disabled>
+        <displayType>select</displayType>
+        <freeText>forbidden</freeText>
+        <largeStorage>0</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>visibility</name>
+        <number>6</number>
+        <prettyName>Macro visibility</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>Current User|Current Wiki|Global</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </visibility>
+    </class>
+    <property>
+      <async_cached>0</async_cached>
+    </property>
+    <property>
+      <async_context/>
+    </property>
+    <property>
+      <async_enabled>0</async_enabled>
+    </property>
+    <property>
+      <code>{{velocity}}
+#set ($discard = $xwiki.ssx.use('Paymos.Code.PaymosMacro'))
+## Canonical 45 ISO 4217 fiat currencies + 5 crypto assets mapped to exact minor-unit decimal precision
+#set ($currencyDecimals = {
+  'JPY': 0, 'KRW': 0, 'VND': 0, 'CLP': 0,
+  'BHD': 3, 'KWD': 3,
+  'USD': 2, 'EUR': 2, 'GBP': 2, 'CHF': 2, 'CAD': 2, 'AUD': 2, 'NZD': 2,
+  'PLN': 2, 'CZK': 2, 'DKK': 2, 'SEK': 2, 'NOK': 2, 'HUF': 2,
+  'RUB': 2, 'UAH': 2, 'GEL': 2,
+  'CNY': 2, 'HKD': 2, 'INR': 2, 'IDR': 2, 'MYR': 2, 'PHP': 2, 'THB': 2, 'PKR': 2, 'SGD': 2,
+  'BRL': 2, 'MXN': 2, 'ARS': 2,
+  'TRY': 2, 'AED': 2, 'ILS': 2, 'NGN': 2, 'ZAR': 2,
+  'BDT': 2, 'BMD': 2, 'LKR': 2, 'MMK': 2, 'SAR': 2, 'TWD': 2,
+  'USDT': 2, 'USDC': 2, 'USD1': 2, 'DAI': 2,
+  'XAUT': 6
+})
+#set ($allowedModes = ['button', 'card', 'link'])
+#set ($allowedThemes = ['light', 'dark'])
+#set ($cryptoAssets = ['USDT', 'USDC', 'USD1', 'DAI', 'XAUT'])
+#set ($allowedNetworks = ['TRC20', 'ERC20', 'BEP20', 'POLYGON', 'ARBITRUM', 'OPTIMISM', 'BASE', 'TON', 'AVAX', 'SOL', 'NEAR', 'SUI', 'PLASMA'])
+#set ($tokenNetworks = {
+  'USDT': ['TRC20', 'ERC20', 'BEP20', 'POLYGON', 'ARBITRUM', 'OPTIMISM', 'TON', 'AVAX', 'SOL', 'NEAR', 'PLASMA'],
+  'USDC': ['ERC20', 'BEP20', 'POLYGON', 'ARBITRUM', 'OPTIMISM', 'BASE', 'AVAX', 'SOL', 'NEAR', 'SUI'],
+  'USD1': ['ERC20', 'SOL'],
+  'DAI': ['ERC20'],
+  'XAUT': ['ERC20']
+})
+#set ($networkLabels = {
+  'TRC20': 'Tron (TRC20)',
+  'ERC20': 'Ethereum (ERC20)',
+  'BEP20': 'BNB Smart Chain (BEP20)',
+  'POLYGON': 'Polygon',
+  'ARBITRUM': 'Arbitrum',
+  'OPTIMISM': 'Optimism',
+  'BASE': 'Base',
+  'TON': 'TON',
+  'AVAX': 'Avalanche',
+  'SOL': 'Solana',
+  'NEAR': 'NEAR',
+  'SUI': 'Sui',
+  'PLASMA': 'Plasma'
+})
+#set ($urlPattern = '^https://(([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*(?i:paymos\.io))([/?#][A-Za-z0-9._~:/?#@!&amp;()*+,;=%-]*)?$')
+#set ($urlSecretPattern = '(?is).*(sk_live_|sk_test_|rk_live_|rk_test_|rs_live_|rs_test_|whsec_|[?&amp;=/](sk_|rk_|rs_|whsec_)).*')
+#set ($urlEncodedControlPattern = '(?is).*%(0[0-9a-f]|1[0-9a-f]|7f).*')
+#set ($safeTextPattern = '^[^\x00-\x1F\x7F\u0080-\u009F\u2028\u2029\u202A-\u202E\u2066-\u2069]+$')
+## Detect inline invocation context
+#set ($isInline = false)
+#if ($wikimacro.context &amp;&amp; $wikimacro.context.isInline())
+  #set ($isInline = true)
+#end
+## Resolve localized UI strings with English fallbacks
+#set ($brandText = 'Paymos Crypto Checkout')
+#if ($services &amp;&amp; $services.localization)
+  #set ($translatedBrand = "$!services.localization.render('paymos.macro.brand')")
+  #if ($translatedBrand != '' &amp;&amp; $translatedBrand != 'paymos.macro.brand')
+    #set ($brandText = $translatedBrand)
+  #end
+#end
+#set ($assetsFooterText = 'Accepts stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT across 13 networks')
+#if ($services &amp;&amp; $services.localization)
+  #set ($translatedFooter = "$!services.localization.render('paymos.macro.assetsFooter')")
+  #if ($translatedFooter != '' &amp;&amp; $translatedFooter != 'paymos.macro.assetsFooter')
+    #set ($assetsFooterText = $translatedFooter)
+  #end
+#end
+#set ($errorPrefixText = 'Paymos macro error:')
+#if ($services &amp;&amp; $services.localization)
+  #set ($translatedErrorPrefix = "$!services.localization.render('paymos.macro.errorPrefix')")
+  #if ($translatedErrorPrefix != '' &amp;&amp; $translatedErrorPrefix != 'paymos.macro.errorPrefix')
+    #set ($errorPrefixText = $translatedErrorPrefix)
+  #end
+#end
+## Read and normalize parameters safely
+#set ($mode = 'button')
+#if ("$!wikimacro.parameters.mode" != '')
+  #set ($mode = $wikimacro.parameters.mode.toString().trim())
+#end
+#set ($checkoutUrl = '')
+#if ("$!wikimacro.parameters.checkoutUrl" != '')
+  #set ($checkoutUrl = $wikimacro.parameters.checkoutUrl.toString().trim())
+#end
+#set ($amount = '')
+#if ("$!wikimacro.parameters.amount" != '')
+  #set ($amount = $wikimacro.parameters.amount.toString().trim())
+#end
+#set ($currency = 'USD')
+#if ("$!wikimacro.parameters.currency" != '')
+  #set ($currency = $wikimacro.parameters.currency.toString().trim())
+#end
+#set ($label = 'Pay with Crypto')
+#if ("$!wikimacro.parameters.label" != '')
+  #set ($label = $wikimacro.parameters.label.toString().trim())
+#end
+#set ($description = '')
+#if ("$!wikimacro.parameters.description" != '')
+  #set ($description = $wikimacro.parameters.description.toString().trim())
+#end
+#set ($theme = 'light')
+#if ("$!wikimacro.parameters.theme" != '')
+  #set ($theme = $wikimacro.parameters.theme.toString().trim())
+#end
+#set ($token = '')
+#if ("$!wikimacro.parameters.token" != '')
+  #set ($token = $wikimacro.parameters.token.toString().trim())
+#end
+#set ($network = '')
+#if ("$!wikimacro.parameters.network" != '')
+  #set ($network = $wikimacro.parameters.network.toString().trim())
+#end
+## Fail-closed validation
+#set ($errorMessage = '')
+#if (!$allowedModes.contains($mode))
+  #set ($errorMessage = "Invalid 'mode'. Expected one of: button, card, link.")
+#end
+#if ($errorMessage == '' &amp;&amp; $isInline &amp;&amp; $mode == 'card')
+  #set ($errorMessage = "Mode 'card' cannot be used inline. Place the macro on its own line or use mode 'button' or 'link'.")
+#end
+#if ($errorMessage == '' &amp;&amp; !$allowedThemes.contains($theme))
+  #set ($errorMessage = "Invalid 'theme'. Expected one of: light, dark.")
+#end
+#if ($errorMessage == '' &amp;&amp; $checkoutUrl == '')
+  #set ($errorMessage = "Missing required 'checkoutUrl' parameter (must be a valid https:// URL on paymos.io or *.paymos.io).")
+#end
+#if ($errorMessage == '' &amp;&amp; $checkoutUrl.length() &gt; 2048)
+  #set ($errorMessage = "Invalid 'checkoutUrl'. Must be a valid https:// URL on paymos.io or *.paymos.io without whitespace, quotes, control characters, or secret keys.")
+#end
+#if ($errorMessage == '')
+  #set ($urlHostPart = $checkoutUrl.replaceFirst('^https://([^/?#]*).*$', '$1'))
+  #if ($urlHostPart.length() &gt; 253 || !$checkoutUrl.matches($urlPattern))
+    #set ($errorMessage = "Invalid 'checkoutUrl'. Must be a valid https:// URL on paymos.io or *.paymos.io without whitespace, quotes, control characters, or secret keys.")
+  #else
+    #set ($decodedUrl = $checkoutUrl)
+    #set ($urlHasBadEncoding = false)
+    #foreach ($pass in [1..5])
+      #if ($decodedUrl.matches($urlEncodedControlPattern) || $decodedUrl.matches($urlSecretPattern))
+        #set ($urlHasBadEncoding = true)
+      #end
+      #set ($decodedUrl = $decodedUrl.replaceAll('(?i)%25', '%').replaceAll('(?i)%5f', '_').replaceAll('(?i)%3d', '=').replaceAll('(?i)%3f', '?').replaceAll('(?i)%26', '&amp;').replaceAll('(?i)%2f', '/').replaceAll('(?i)%73|%53', 's').replaceAll('(?i)%6b|%4b', 'k').replaceAll('(?i)%72|%52', 'r').replaceAll('(?i)%77|%57', 'w').replaceAll('(?i)%68|%48', 'h').replaceAll('(?i)%65|%45', 'e').replaceAll('(?i)%63|%43', 'c').replaceAll('(?i)%6c|%4c', 'l').replaceAll('(?i)%69|%49', 'i').replaceAll('(?i)%76|%56', 'v').replaceAll('(?i)%74|%54', 't'))
+    #end
+    #if ($decodedUrl.matches($urlEncodedControlPattern) || $decodedUrl.matches($urlSecretPattern) || $decodedUrl.matches('(?is).*%25.*'))
+      #set ($urlHasBadEncoding = true)
+    #end
+    #if ($urlHasBadEncoding)
+      #set ($errorMessage = "Invalid 'checkoutUrl'. Must be a valid https:// URL on paymos.io or *.paymos.io without whitespace, quotes, control characters, or secret keys.")
+    #end
+  #end
+#end
+#if ($errorMessage == '' &amp;&amp; !$currencyDecimals.containsKey($currency))
+  #set ($errorMessage = "Unsupported 'currency'. Expected one of Paymos's 45 ISO 4217 fiat codes or 5 crypto assets (USDT, USDC, USD1, DAI, XAUT).")
+#end
+#if ($errorMessage == '' &amp;&amp; $amount != '')
+  #set ($minorUnits = $currencyDecimals.get($currency))
+  #if ($minorUnits == 0)
+    #set ($amountPattern = '^(0|[1-9][0-9]{0,11})$')
+  #elseif ($minorUnits == 3)
+    #set ($amountPattern = '^(0|[1-9][0-9]{0,11})(\.[0-9]{1,3})?$')
+  #elseif ($minorUnits == 6)
+    #set ($amountPattern = '^(0|[1-9][0-9]{0,11})(\.[0-9]{1,6})?$')
+  #else
+    #set ($amountPattern = '^(0|[1-9][0-9]{0,11})(\.[0-9]{1,2})?$')
+  #end
+  #if (!$amount.matches($amountPattern))
+    #set ($errorMessage = "Invalid 'amount' for currency ${currency}. Expected a positive decimal with at most ${minorUnits} decimal places.")
+  #elseif (!$amount.matches('.*[1-9].*'))
+    #set ($errorMessage = "Invalid 'amount'. Amount must be strictly greater than zero.")
+  #end
+#end
+#if ($errorMessage == '' &amp;&amp; ($label.length() == 0 || $label.length() &gt; 120 || !$label.matches($safeTextPattern)))
+  #set ($errorMessage = "Invalid 'label'. Expected non-empty text up to 120 characters without control or bidirectional override characters.")
+#end
+#if ($errorMessage == '' &amp;&amp; $description != '' &amp;&amp; ($description.length() &gt; 500 || !$description.matches($safeTextPattern)))
+  #set ($errorMessage = "Invalid 'description'. Expected text up to 500 characters without control or bidirectional override characters.")
+#end
+#if ($errorMessage == '' &amp;&amp; $token != '' &amp;&amp; !$cryptoAssets.contains($token))
+  #set ($errorMessage = "Unsupported 'token'. Expected one of: USDT, USDC, USD1, DAI, XAUT.")
+#end
+#if ($errorMessage == '' &amp;&amp; $network != '' &amp;&amp; !$allowedNetworks.contains($network))
+  #set ($errorMessage = "Unsupported 'network'. Expected one of Paymos's 13 supported mainnet network codes.")
+#end
+#if ($errorMessage == '' &amp;&amp; $token != '' &amp;&amp; $cryptoAssets.contains($currency) &amp;&amp; $token != $currency)
+  #set ($errorMessage = "Conflicting 'token' and crypto 'currency' parameters. Use the same asset or omit 'token'.")
+#end
+#set ($effectiveToken = '')
+#if ($token != '')
+  #set ($effectiveToken = $token)
+#elseif ($cryptoAssets.contains($currency))
+  #set ($effectiveToken = $currency)
+#end
+#if ($errorMessage == '' &amp;&amp; $effectiveToken != '' &amp;&amp; $network != '')
+  #set ($supportedForToken = $tokenNetworks.get($effectiveToken))
+  #if (!$supportedForToken.contains($network))
+    #set ($errorMessage = "Unsupported asset/network pair: ${effectiveToken} is not accepted on ${network}.")
+  #end
+#end
+## Build optional preference badge text
+#set ($preferenceText = '')
+#if ($errorMessage == '')
+  #if ($effectiveToken != '' &amp;&amp; $network != '')
+    #set ($networkLabel = $networkLabels.get($network))
+    #set ($preferenceText = "${effectiveToken} · ${networkLabel}")
+  #elseif ($effectiveToken != '')
+    #set ($preferenceText = $effectiveToken)
+  #elseif ($network != '')
+    #set ($preferenceText = $networkLabels.get($network))
+  #end
+#end
+#set ($hasAmount = ($amount != ''))
+#set ($hasDescription = ($description != ''))
+#set ($hasPreference = ($preferenceText != ''))
+{{html clean="true" wiki="false"}}
+#if ($errorMessage != '' &amp;&amp; $isInline)
+&lt;span class="box errormessage paymos-error" role="alert"&gt;&lt;strong&gt;$escapetool.xml($errorPrefixText).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/strong&gt; $escapetool.xml($errorMessage).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/span&gt;
+#elseif ($errorMessage != '')
+&lt;div class="box errormessage paymos-error" role="alert"&gt;&lt;strong&gt;$escapetool.xml($errorPrefixText).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/strong&gt; $escapetool.xml($errorMessage).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/div&gt;
+#elseif ($mode == 'link')
+&lt;a class="paymos-link paymos-theme-$escapetool.xml($theme).replace('{', '&amp;#123;').replace('}', '&amp;#125;')" href="$escapetool.xml($checkoutUrl).replace('{', '&amp;#123;').replace('}', '&amp;#125;')" target="_blank" rel="noopener noreferrer"&gt;$escapetool.xml($label).replace('{', '&amp;#123;').replace('}', '&amp;#125;')#if ($hasAmount) ($escapetool.xml($amount).replace('{', '&amp;#123;').replace('}', '&amp;#125;') $escapetool.xml($currency).replace('{', '&amp;#123;').replace('}', '&amp;#125;'))#end&lt;/a&gt;
+#elseif ($mode == 'button')
+&lt;span class="paymos-btn-wrap paymos-theme-$escapetool.xml($theme).replace('{', '&amp;#123;').replace('}', '&amp;#125;')"&gt;&lt;a class="paymos-btn" href="$escapetool.xml($checkoutUrl).replace('{', '&amp;#123;').replace('}', '&amp;#125;')" target="_blank" rel="noopener noreferrer"&gt;&lt;span class="paymos-btn-label"&gt;$escapetool.xml($label).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/span&gt;#if ($hasAmount)&lt;span class="paymos-btn-amount"&gt;$escapetool.xml($amount).replace('{', '&amp;#123;').replace('}', '&amp;#125;') $escapetool.xml($currency).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/span&gt;#end#if ($hasPreference)&lt;span class="paymos-btn-meta"&gt;$escapetool.xml($preferenceText).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/span&gt;#end&lt;/a&gt;&lt;/span&gt;
+#else
+&lt;div class="paymos-card paymos-theme-$escapetool.xml($theme).replace('{', '&amp;#123;').replace('}', '&amp;#125;')"&gt;&lt;div class="paymos-card-header"&gt;&lt;span class="paymos-card-brand"&gt;$escapetool.xml($brandText).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/span&gt;#if ($hasPreference)&lt;span class="paymos-card-pill"&gt;$escapetool.xml($preferenceText).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/span&gt;#end&lt;/div&gt;#if ($hasAmount)&lt;div class="paymos-card-amount"&gt;&lt;span class="paymos-card-value"&gt;$escapetool.xml($amount).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/span&gt; &lt;span class="paymos-card-currency"&gt;$escapetool.xml($currency).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/span&gt;&lt;/div&gt;#end#if ($hasDescription)&lt;p class="paymos-card-description"&gt;$escapetool.xml($description).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/p&gt;#end&lt;div class="paymos-card-action"&gt;&lt;a class="paymos-btn paymos-btn-block" href="$escapetool.xml($checkoutUrl).replace('{', '&amp;#123;').replace('}', '&amp;#125;')" target="_blank" rel="noopener noreferrer"&gt;$escapetool.xml($label).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/a&gt;&lt;/div&gt;&lt;div class="paymos-card-footer"&gt;&lt;span class="paymos-card-assets"&gt;$escapetool.xml($assetsFooterText).replace('{', '&amp;#123;').replace('}', '&amp;#125;')&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+#end
+{{/html}}
+{{/velocity}}</code>
+    </property>
+    <property>
+      <contentDescription/>
+    </property>
+    <property>
+      <contentJavaType/>
+    </property>
+    <property>
+      <contentType>No content</contentType>
+    </property>
+    <property>
+      <defaultCategories>
+        <value>Content</value>
+      </defaultCategories>
+    </property>
+    <property>
+      <description>Embed a Paymos crypto payment button, payment card, or checkout link accepting 4 stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT across 13 mainnet networks.</description>
+    </property>
+    <property>
+      <id>paymos</id>
+    </property>
+    <property>
+      <name>Paymos Crypto Payment</name>
+    </property>
+    <property>
+      <priority/>
+    </property>
+    <property>
+      <supportsInlineMode>1</supportsInlineMode>
+    </property>
+    <property>
+      <visibility>Current Wiki</visibility>
+    </property>
+  </object>
+  <object>
+    <name>Paymos.Code.PaymosMacro</name>
+    <number>0</number>
+    <className>XWiki.WikiMacroParameterClass</className>
+    <guid>6a7c9e21-8b4f-4d1a-9f30-1c2e4b5a7d10</guid>
+    <class>
+      <name>XWiki.WikiMacroParameterClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <defaultValue>
+        <disabled>0</disabled>
+        <name>defaultValue</name>
+        <number>4</number>
+        <prettyName>Parameter default value</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </defaultValue>
+      <description>
+        <disabled>0</disabled>
+        <name>description</name>
+        <number>2</number>
+        <prettyName>Parameter description</prettyName>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </description>
+      <mandatory>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType>yesno</displayType>
+        <name>mandatory</name>
+        <number>3</number>
+        <prettyName>Parameter mandatory</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </mandatory>
+      <name>
+        <disabled>0</disabled>
+        <name>name</name>
+        <number>1</number>
+        <prettyName>Parameter name</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </name>
+      <type>
+        <cache>0</cache>
+        <defaultValue>Unknown</defaultValue>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>allowed</freeText>
+        <largeStorage>1</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>type</name>
+        <number>5</number>
+        <picker>1</picker>
+        <prettyName>Parameter type</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>Unknown|Wiki</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </type>
+    </class>
+    <property>
+      <defaultValue>button</defaultValue>
+    </property>
+    <property>
+      <description>Display layout for the Paymos payment element: button, card, or link.</description>
+    </property>
+    <property>
+      <mandatory>0</mandatory>
+    </property>
+    <property>
+      <name>mode</name>
+    </property>
+    <property>
+      <type>java.lang.String</type>
+    </property>
+  </object>
+  <object>
+    <name>Paymos.Code.PaymosMacro</name>
+    <number>1</number>
+    <className>XWiki.WikiMacroParameterClass</className>
+    <guid>6a7c9e21-8b4f-4d1a-9f30-1c2e4b5a7d11</guid>
+    <class>
+      <name>XWiki.WikiMacroParameterClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <defaultValue>
+        <disabled>0</disabled>
+        <name>defaultValue</name>
+        <number>4</number>
+        <prettyName>Parameter default value</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </defaultValue>
+      <description>
+        <disabled>0</disabled>
+        <name>description</name>
+        <number>2</number>
+        <prettyName>Parameter description</prettyName>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </description>
+      <mandatory>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType>yesno</displayType>
+        <name>mandatory</name>
+        <number>3</number>
+        <prettyName>Parameter mandatory</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </mandatory>
+      <name>
+        <disabled>0</disabled>
+        <name>name</name>
+        <number>1</number>
+        <prettyName>Parameter name</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </name>
+      <type>
+        <cache>0</cache>
+        <defaultValue>Unknown</defaultValue>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>allowed</freeText>
+        <largeStorage>1</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>type</name>
+        <number>5</number>
+        <picker>1</picker>
+        <prettyName>Parameter type</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>Unknown|Wiki</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </type>
+    </class>
+    <property>
+      <defaultValue/>
+    </property>
+    <property>
+      <description>Required HTTPS URL on paymos.io or *.paymos.io (for example https://checkout.paymos.io/invoice/inv_demo_01 or a Paymos Terminal URL).</description>
+    </property>
+    <property>
+      <mandatory>1</mandatory>
+    </property>
+    <property>
+      <name>checkoutUrl</name>
+    </property>
+    <property>
+      <type>java.lang.String</type>
+    </property>
+  </object>
+  <object>
+    <name>Paymos.Code.PaymosMacro</name>
+    <number>2</number>
+    <className>XWiki.WikiMacroParameterClass</className>
+    <guid>6a7c9e21-8b4f-4d1a-9f30-1c2e4b5a7d12</guid>
+    <class>
+      <name>XWiki.WikiMacroParameterClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <defaultValue>
+        <disabled>0</disabled>
+        <name>defaultValue</name>
+        <number>4</number>
+        <prettyName>Parameter default value</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </defaultValue>
+      <description>
+        <disabled>0</disabled>
+        <name>description</name>
+        <number>2</number>
+        <prettyName>Parameter description</prettyName>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </description>
+      <mandatory>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType>yesno</displayType>
+        <name>mandatory</name>
+        <number>3</number>
+        <prettyName>Parameter mandatory</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </mandatory>
+      <name>
+        <disabled>0</disabled>
+        <name>name</name>
+        <number>1</number>
+        <prettyName>Parameter name</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </name>
+      <type>
+        <cache>0</cache>
+        <defaultValue>Unknown</defaultValue>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>allowed</freeText>
+        <largeStorage>1</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>type</name>
+        <number>5</number>
+        <picker>1</picker>
+        <prettyName>Parameter type</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>Unknown|Wiki</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </type>
+    </class>
+    <property>
+      <defaultValue/>
+    </property>
+    <property>
+      <description>Optional positive payment amount validated against the selected currency's minor units (0 decimals for JPY/KRW/VND/CLP, 3 for BHD/KWD, 2 for other fiat and stablecoins, 6 for XAUT).</description>
+    </property>
+    <property>
+      <mandatory>0</mandatory>
+    </property>
+    <property>
+      <name>amount</name>
+    </property>
+    <property>
+      <type>java.lang.String</type>
+    </property>
+  </object>
+  <object>
+    <name>Paymos.Code.PaymosMacro</name>
+    <number>3</number>
+    <className>XWiki.WikiMacroParameterClass</className>
+    <guid>6a7c9e21-8b4f-4d1a-9f30-1c2e4b5a7d13</guid>
+    <class>
+      <name>XWiki.WikiMacroParameterClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <defaultValue>
+        <disabled>0</disabled>
+        <name>defaultValue</name>
+        <number>4</number>
+        <prettyName>Parameter default value</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </defaultValue>
+      <description>
+        <disabled>0</disabled>
+        <name>description</name>
+        <number>2</number>
+        <prettyName>Parameter description</prettyName>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </description>
+      <mandatory>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType>yesno</displayType>
+        <name>mandatory</name>
+        <number>3</number>
+        <prettyName>Parameter mandatory</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </mandatory>
+      <name>
+        <disabled>0</disabled>
+        <name>name</name>
+        <number>1</number>
+        <prettyName>Parameter name</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </name>
+      <type>
+        <cache>0</cache>
+        <defaultValue>Unknown</defaultValue>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>allowed</freeText>
+        <largeStorage>1</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>type</name>
+        <number>5</number>
+        <picker>1</picker>
+        <prettyName>Parameter type</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>Unknown|Wiki</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </type>
+    </class>
+    <property>
+      <defaultValue>USD</defaultValue>
+    </property>
+    <property>
+      <description>Pricing currency code: one of Paymos's 45 uppercase ISO 4217 fiat codes or 5 crypto assets (USDT, USDC, USD1, DAI, XAUT).</description>
+    </property>
+    <property>
+      <mandatory>0</mandatory>
+    </property>
+    <property>
+      <name>currency</name>
+    </property>
+    <property>
+      <type>java.lang.String</type>
+    </property>
+  </object>
+  <object>
+    <name>Paymos.Code.PaymosMacro</name>
+    <number>4</number>
+    <className>XWiki.WikiMacroParameterClass</className>
+    <guid>6a7c9e21-8b4f-4d1a-9f30-1c2e4b5a7d14</guid>
+    <class>
+      <name>XWiki.WikiMacroParameterClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <defaultValue>
+        <disabled>0</disabled>
+        <name>defaultValue</name>
+        <number>4</number>
+        <prettyName>Parameter default value</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </defaultValue>
+      <description>
+        <disabled>0</disabled>
+        <name>description</name>
+        <number>2</number>
+        <prettyName>Parameter description</prettyName>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </description>
+      <mandatory>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType>yesno</displayType>
+        <name>mandatory</name>
+        <number>3</number>
+        <prettyName>Parameter mandatory</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </mandatory>
+      <name>
+        <disabled>0</disabled>
+        <name>name</name>
+        <number>1</number>
+        <prettyName>Parameter name</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </name>
+      <type>
+        <cache>0</cache>
+        <defaultValue>Unknown</defaultValue>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>allowed</freeText>
+        <largeStorage>1</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>type</name>
+        <number>5</number>
+        <picker>1</picker>
+        <prettyName>Parameter type</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>Unknown|Wiki</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </type>
+    </class>
+    <property>
+      <defaultValue>Pay with Crypto</defaultValue>
+    </property>
+    <property>
+      <description>Call-to-action text for the payment button or link (up to 120 characters).</description>
+    </property>
+    <property>
+      <mandatory>0</mandatory>
+    </property>
+    <property>
+      <name>label</name>
+    </property>
+    <property>
+      <type>java.lang.String</type>
+    </property>
+  </object>
+  <object>
+    <name>Paymos.Code.PaymosMacro</name>
+    <number>5</number>
+    <className>XWiki.WikiMacroParameterClass</className>
+    <guid>6a7c9e21-8b4f-4d1a-9f30-1c2e4b5a7d15</guid>
+    <class>
+      <name>XWiki.WikiMacroParameterClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <defaultValue>
+        <disabled>0</disabled>
+        <name>defaultValue</name>
+        <number>4</number>
+        <prettyName>Parameter default value</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </defaultValue>
+      <description>
+        <disabled>0</disabled>
+        <name>description</name>
+        <number>2</number>
+        <prettyName>Parameter description</prettyName>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </description>
+      <mandatory>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType>yesno</displayType>
+        <name>mandatory</name>
+        <number>3</number>
+        <prettyName>Parameter mandatory</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </mandatory>
+      <name>
+        <disabled>0</disabled>
+        <name>name</name>
+        <number>1</number>
+        <prettyName>Parameter name</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </name>
+      <type>
+        <cache>0</cache>
+        <defaultValue>Unknown</defaultValue>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>allowed</freeText>
+        <largeStorage>1</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>type</name>
+        <number>5</number>
+        <picker>1</picker>
+        <prettyName>Parameter type</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>Unknown|Wiki</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </type>
+    </class>
+    <property>
+      <defaultValue/>
+    </property>
+    <property>
+      <description>Optional item or invoice description displayed inside card mode (up to 500 characters).</description>
+    </property>
+    <property>
+      <mandatory>0</mandatory>
+    </property>
+    <property>
+      <name>description</name>
+    </property>
+    <property>
+      <type>java.lang.String</type>
+    </property>
+  </object>
+  <object>
+    <name>Paymos.Code.PaymosMacro</name>
+    <number>6</number>
+    <className>XWiki.WikiMacroParameterClass</className>
+    <guid>6a7c9e21-8b4f-4d1a-9f30-1c2e4b5a7d16</guid>
+    <class>
+      <name>XWiki.WikiMacroParameterClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <defaultValue>
+        <disabled>0</disabled>
+        <name>defaultValue</name>
+        <number>4</number>
+        <prettyName>Parameter default value</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </defaultValue>
+      <description>
+        <disabled>0</disabled>
+        <name>description</name>
+        <number>2</number>
+        <prettyName>Parameter description</prettyName>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </description>
+      <mandatory>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType>yesno</displayType>
+        <name>mandatory</name>
+        <number>3</number>
+        <prettyName>Parameter mandatory</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </mandatory>
+      <name>
+        <disabled>0</disabled>
+        <name>name</name>
+        <number>1</number>
+        <prettyName>Parameter name</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </name>
+      <type>
+        <cache>0</cache>
+        <defaultValue>Unknown</defaultValue>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>allowed</freeText>
+        <largeStorage>1</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>type</name>
+        <number>5</number>
+        <picker>1</picker>
+        <prettyName>Parameter type</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>Unknown|Wiki</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </type>
+    </class>
+    <property>
+      <defaultValue>light</defaultValue>
+    </property>
+    <property>
+      <description>Color theme for the rendered payment element: light or dark.</description>
+    </property>
+    <property>
+      <mandatory>0</mandatory>
+    </property>
+    <property>
+      <name>theme</name>
+    </property>
+    <property>
+      <type>java.lang.String</type>
+    </property>
+  </object>
+  <object>
+    <name>Paymos.Code.PaymosMacro</name>
+    <number>7</number>
+    <className>XWiki.WikiMacroParameterClass</className>
+    <guid>6a7c9e21-8b4f-4d1a-9f30-1c2e4b5a7d17</guid>
+    <class>
+      <name>XWiki.WikiMacroParameterClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <defaultValue>
+        <disabled>0</disabled>
+        <name>defaultValue</name>
+        <number>4</number>
+        <prettyName>Parameter default value</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </defaultValue>
+      <description>
+        <disabled>0</disabled>
+        <name>description</name>
+        <number>2</number>
+        <prettyName>Parameter description</prettyName>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </description>
+      <mandatory>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType>yesno</displayType>
+        <name>mandatory</name>
+        <number>3</number>
+        <prettyName>Parameter mandatory</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </mandatory>
+      <name>
+        <disabled>0</disabled>
+        <name>name</name>
+        <number>1</number>
+        <prettyName>Parameter name</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </name>
+      <type>
+        <cache>0</cache>
+        <defaultValue>Unknown</defaultValue>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>allowed</freeText>
+        <largeStorage>1</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>type</name>
+        <number>5</number>
+        <picker>1</picker>
+        <prettyName>Parameter type</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>Unknown|Wiki</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </type>
+    </class>
+    <property>
+      <defaultValue/>
+    </property>
+    <property>
+      <description>Optional preferred settlement asset badge: USDT, USDC, USD1, DAI (stablecoins), or XAUT (gold-backed).</description>
+    </property>
+    <property>
+      <mandatory>0</mandatory>
+    </property>
+    <property>
+      <name>token</name>
+    </property>
+    <property>
+      <type>java.lang.String</type>
+    </property>
+  </object>
+  <object>
+    <name>Paymos.Code.PaymosMacro</name>
+    <number>8</number>
+    <className>XWiki.WikiMacroParameterClass</className>
+    <guid>6a7c9e21-8b4f-4d1a-9f30-1c2e4b5a7d18</guid>
+    <class>
+      <name>XWiki.WikiMacroParameterClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <defaultValue>
+        <disabled>0</disabled>
+        <name>defaultValue</name>
+        <number>4</number>
+        <prettyName>Parameter default value</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </defaultValue>
+      <description>
+        <disabled>0</disabled>
+        <name>description</name>
+        <number>2</number>
+        <prettyName>Parameter description</prettyName>
+        <rows>5</rows>
+        <size>40</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.TextAreaClass</classType>
+      </description>
+      <mandatory>
+        <disabled>0</disabled>
+        <displayFormType>select</displayFormType>
+        <displayType>yesno</displayType>
+        <name>mandatory</name>
+        <number>3</number>
+        <prettyName>Parameter mandatory</prettyName>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.BooleanClass</classType>
+      </mandatory>
+      <name>
+        <disabled>0</disabled>
+        <name>name</name>
+        <number>1</number>
+        <prettyName>Parameter name</prettyName>
+        <size>30</size>
+        <unmodifiable>0</unmodifiable>
+        <classType>com.xpn.xwiki.objects.classes.StringClass</classType>
+      </name>
+      <type>
+        <cache>0</cache>
+        <defaultValue>Unknown</defaultValue>
+        <disabled>0</disabled>
+        <displayType>input</displayType>
+        <freeText>allowed</freeText>
+        <largeStorage>1</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>type</name>
+        <number>5</number>
+        <picker>1</picker>
+        <prettyName>Parameter type</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>Unknown|Wiki</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </type>
+    </class>
+    <property>
+      <defaultValue/>
+    </property>
+    <property>
+      <description>Optional preferred mainnet network code: TRC20, ERC20, BEP20, POLYGON, ARBITRUM, OPTIMISM, BASE, TON, AVAX, SOL, NEAR, SUI, or PLASMA.</description>
+    </property>
+    <property>
+      <mandatory>0</mandatory>
+    </property>
+    <property>
+      <name>network</name>
+    </property>
+    <property>
+      <type>java.lang.String</type>
+    </property>
+  </object>
+</xwikidoc>

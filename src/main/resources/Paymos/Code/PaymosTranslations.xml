@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xwikidoc version="1.5" reference="Paymos.Code.PaymosTranslations" locale="">
+  <web>Paymos.Code</web>
+  <name>PaymosTranslations</name>
+  <language/>
+  <defaultLanguage>en</defaultLanguage>
+  <translation>0</translation>
+  <creator>xwiki:XWiki.Admin</creator>
+  <parent>Paymos.WebHome</parent>
+  <author>xwiki:XWiki.Admin</author>
+  <contentAuthor>xwiki:XWiki.Admin</contentAuthor>
+  <version>1.1</version>
+  <title>Paymos Macro Translations</title>
+  <comment/>
+  <minorEdit>false</minorEdit>
+  <syntaxId>plain/1.0</syntaxId>
+  <hidden>true</hidden>
+  <content>rendering.macro.paymos.name=Paymos Crypto Payment
+rendering.macro.paymos.description=Embed a Paymos crypto payment button, payment card, or checkout link accepting 4 stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT across 13 mainnet networks.
+rendering.macro.paymos.parameter.mode.name=Display Mode
+rendering.macro.paymos.parameter.mode.description=Display layout for the payment element: button, card, or link (default: button; card requires block context).
+rendering.macro.paymos.parameter.checkoutUrl.name=Checkout URL
+rendering.macro.paymos.parameter.checkoutUrl.description=Required HTTPS URL on paymos.io or *.paymos.io (for example https://checkout.paymos.io/invoice/inv_demo_01 or a Paymos Terminal URL).
+rendering.macro.paymos.parameter.amount.name=Amount
+rendering.macro.paymos.parameter.amount.description=Optional positive payment amount validated against the selected currency's minor units (0 decimals for JPY/KRW/VND/CLP, 3 for BHD/KWD, 2 for other fiat and stablecoins, 6 for XAUT).
+rendering.macro.paymos.parameter.currency.name=Currency
+rendering.macro.paymos.parameter.currency.description=Pricing currency code: one of Paymos's 45 uppercase ISO 4217 fiat codes or 5 crypto assets (USDT, USDC, USD1, DAI, XAUT). Default: USD.
+rendering.macro.paymos.parameter.label.name=Button / Link Label
+rendering.macro.paymos.parameter.label.description=Call-to-action text for the payment button or link (up to 120 characters). Default: Pay with Crypto.
+rendering.macro.paymos.parameter.description.name=Description
+rendering.macro.paymos.parameter.description.description=Optional item or invoice description rendered inside card mode (up to 500 characters).
+rendering.macro.paymos.parameter.theme.name=Theme
+rendering.macro.paymos.parameter.theme.description=Color theme for the rendered payment element: light or dark (default: light).
+rendering.macro.paymos.parameter.token.name=Preferred Asset
+rendering.macro.paymos.parameter.token.description=Optional preferred settlement asset badge: USDT, USDC, USD1, DAI (stablecoins), or XAUT (gold-backed).
+rendering.macro.paymos.parameter.network.name=Preferred Network
+rendering.macro.paymos.parameter.network.description=Optional preferred mainnet network code: TRC20, ERC20, BEP20, POLYGON, ARBITRUM, OPTIMISM, BASE, TON, AVAX, SOL, NEAR, SUI, or PLASMA.
+paymos.macro.brand=Paymos Crypto Checkout
+paymos.macro.assetsFooter=Accepts stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT across 13 networks
+paymos.macro.errorPrefix=Paymos macro error:
+</content>
+  <object>
+    <name>Paymos.Code.PaymosTranslations</name>
+    <number>0</number>
+    <className>XWiki.TranslationDocumentClass</className>
+    <guid>6a7c9e21-8b4f-4d1a-9f30-1c2e4b5a7d20</guid>
+    <class>
+      <name>XWiki.TranslationDocumentClass</name>
+      <customClass/>
+      <customMapping/>
+      <defaultViewSheet/>
+      <defaultEditSheet/>
+      <defaultWeb/>
+      <nameField/>
+      <validationScript/>
+      <scope>
+        <cache>0</cache>
+        <disabled>0</disabled>
+        <displayType>select</displayType>
+        <freeText>forbidden</freeText>
+        <largeStorage>0</largeStorage>
+        <multiSelect>0</multiSelect>
+        <name>scope</name>
+        <number>1</number>
+        <prettyName>Scope</prettyName>
+        <relationalStorage>0</relationalStorage>
+        <separator>|</separator>
+        <separators>|</separators>
+        <size>1</size>
+        <unmodifiable>0</unmodifiable>
+        <values>GLOBAL|WIKI|USER|ON_DEMAND</values>
+        <classType>com.xpn.xwiki.objects.classes.StaticListClass</classType>
+      </scope>
+    </class>
+    <property>
+      <scope>WIKI</scope>
+    </property>
+  </object>
+</xwikidoc>

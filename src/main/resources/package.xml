@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package>
+  <infos>
+    <name>Paymos Crypto Payments Macro</name>
+    <description>Official XWiki rendering macro for Paymos crypto payments. Embed accessible checkout links, payment buttons, and light/dark payment cards accepting 4 stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT across 13 mainnet networks with pricing in 45 ISO 4217 fiat currencies or crypto assets.</description>
+    <licence>MIT</licence>
+    <author>Paymos Labs</author>
+    <version>1.0.0</version>
+    <backupPack>false</backupPack>
+    <extensionId>io.paymos:xwiki-macro-paymos</extensionId>
+  </infos>
+  <files>
+    <file defaultAction="0" language="">Paymos.WebHome</file>
+    <file defaultAction="0" language="">Paymos.Code.PaymosMacro</file>
+    <file defaultAction="0" language="">Paymos.Code.PaymosTranslations</file>
+  </files>
+</package>

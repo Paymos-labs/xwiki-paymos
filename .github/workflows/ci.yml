@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  maven-verify:
+    name: Maven XAR Build, xar:verify & Apache Velocity 2.x Tests (Java 17)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build XAR, run real Velocity 2.x JUnit 5 tests, and run xar:verify
+        run: mvn -B verify
+
+  python-xar-tests:
+    name: Pytest & Deterministic XAR Packager (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12']
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Build and verify deterministic XAR package
+        run: |
+          python scripts/build_xar.py
+          python scripts/build_xar.py --verify-only
+
+      - name: Run pytest suite
+        run: pytest -v tests/test_xwiki_paymos.py

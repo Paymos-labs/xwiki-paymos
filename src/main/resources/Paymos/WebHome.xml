@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xwikidoc version="1.5" reference="Paymos.WebHome" locale="">
+  <web>Paymos</web>
+  <name>WebHome</name>
+  <language/>
+  <defaultLanguage>en</defaultLanguage>
+  <translation>0</translation>
+  <creator>xwiki:XWiki.Admin</creator>
+  <parent>Main.WebHome</parent>
+  <author>xwiki:XWiki.Admin</author>
+  <contentAuthor>xwiki:XWiki.Admin</contentAuthor>
+  <version>1.1</version>
+  <title>Paymos Crypto Payments Macro</title>
+  <comment/>
+  <minorEdit>false</minorEdit>
+  <syntaxId>xwiki/2.1</syntaxId>
+  <hidden>false</hidden>
+  <content>= Paymos Crypto Payments Macro =
+
+The **Paymos Crypto Payments Macro** ({{code}}{{paymos /}}{{/code}}) lets XWiki authors embed accessible crypto payment buttons, styled payment cards, and hosted checkout links directly inside wiki pages.
+
+[[Paymos&gt;&gt;https://paymos.io]] is a custodial crypto payment processor accepting **4 stablecoins** ({{code}}USDT{{/code}}, {{code}}USDC{{/code}}, {{code}}USD1{{/code}}, {{code}}DAI{{/code}}) and gold-backed **{{code}}XAUT{{/code}}** across **13 mainnet deposit networks**, with invoice pricing in **45 ISO 4217 fiat currencies** or directly in crypto. Standard processing fee is 1.0% per settled transfer (with reduced rates down to 0.3% available on request) and 0% Paymos withdrawal commission.
+
+== Quick Examples ==
+
+=== 1. Payment Button (Default) ===
+
+{{code language="none"}}
+{{paymos
+  checkoutUrl="https://checkout.paymos.io/invoice/inv_demo_01"
+  amount="49.00"
+  currency="USD"
+  label="Pay Invoice with Crypto"
+/}}
+{{/code}}
+
+{{paymos checkoutUrl="https://checkout.paymos.io/invoice/inv_demo_01" amount="49.00" currency="USD" label="Pay Invoice with Crypto" /}}
+
+=== 2. Payment Card (Light Theme) ===
+
+{{code language="none"}}
+{{paymos
+  mode="card"
+  checkoutUrl="https://checkout.paymos.io/invoice/inv_demo_01"
+  amount="129.00"
+  currency="EUR"
+  label="Complete Payment"
+  description="Annual Team Documentation Support Plan — settles in your chosen asset with zero forced conversion."
+  token="USDC"
+  network="BASE"
+  theme="light"
+/}}
+{{/code}}
+
+{{paymos mode="card" checkoutUrl="https://checkout.paymos.io/invoice/inv_demo_01" amount="129.00" currency="EUR" label="Complete Payment" description="Annual Team Documentation Support Plan — settles in your chosen asset with zero forced conversion." token="USDC" network="BASE" theme="light" /}}
+
+=== 3. Payment Card (Dark Theme, Crypto Pricing) ===
+
+{{code language="none"}}
+{{paymos
+  mode="card"
+  checkoutUrl="https://checkout.paymos.io/invoice/inv_demo_xaut_01"
+  amount="0.025000"
+  currency="XAUT"
+  label="Pay in Tether Gold"
+  description="Direct gold-backed XAUT settlement on Ethereum (ERC20)."
+  network="ERC20"
+  theme="dark"
+/}}
+{{/code}}
+
+{{paymos mode="card" checkoutUrl="https://checkout.paymos.io/invoice/inv_demo_xaut_01" amount="0.025000" currency="XAUT" label="Pay in Tether Gold" description="Direct gold-backed XAUT settlement on Ethereum (ERC20)." network="ERC20" theme="dark" /}}
+
+=== 4. Inline Checkout / Terminal Link ===
+
+{{code language="none"}}
+Open the {{paymos mode="link" checkoutUrl="https://paymos.io/terminal?key=pk_test_demo12345678&amp;pid=prj_terminal_demo1234" label="Paymos Crypto Terminal" /}} to pay any amount in your browser.
+{{/code}}
+
+Open the {{paymos mode="link" checkoutUrl="https://paymos.io/terminal?key=pk_test_demo12345678&amp;pid=prj_terminal_demo1234" label="Paymos Crypto Terminal" /}} to pay any amount in your browser.
+
+== Parameters ==
+
+|=Parameter|=Required|=Default|=Description
+|{{code}}checkoutUrl{{/code}}|Yes|—|Valid {{code}}https://{{/code}} URL strictly on {{code}}paymos.io{{/code}} or {{code}}*.paymos.io{{/code}} (for example {{code}}https://checkout.paymos.io/invoice/inv_demo_01{{/code}}).
+|{{code}}mode{{/code}}|No|{{code}}button{{/code}}|Rendering layout: {{code}}button{{/code}}, {{code}}card{{/code}} (block context only), or {{code}}link{{/code}}.
+|{{code}}amount{{/code}}|No|—|Positive decimal validated against the currency's exact minor units (0 for JPY/KRW/VND/CLP, 3 for BHD/KWD, 2 for other fiat &amp; stablecoins, 6 for XAUT).
+|{{code}}currency{{/code}}|No|{{code}}USD{{/code}}|One of Paymos's 45 uppercase ISO 4217 fiat codes or 5 crypto assets ({{code}}USDT{{/code}}, {{code}}USDC{{/code}}, {{code}}USD1{{/code}}, {{code}}DAI{{/code}}, {{code}}XAUT{{/code}}).
+|{{code}}label{{/code}}|No|{{code}}Pay with Crypto{{/code}}|Call-to-action text (up to 120 characters).
+|{{code}}description{{/code}}|No|—|Optional description displayed in {{code}}card{{/code}} mode (up to 500 characters).
+|{{code}}theme{{/code}}|No|{{code}}light{{/code}}|Color theme: {{code}}light{{/code}} or {{code}}dark{{/code}}.
+|{{code}}token{{/code}}|No|—|Optional preferred asset badge: {{code}}USDT{{/code}}, {{code}}USDC{{/code}}, {{code}}USD1{{/code}}, {{code}}DAI{{/code}}, or {{code}}XAUT{{/code}}.
+|{{code}}network{{/code}}|No|—|Optional preferred mainnet network code: {{code}}TRC20{{/code}}, {{code}}ERC20{{/code}}, {{code}}BEP20{{/code}}, {{code}}POLYGON{{/code}}, {{code}}ARBITRUM{{/code}}, {{code}}OPTIMISM{{/code}}, {{code}}BASE{{/code}}, {{code}}TON{{/code}}, {{code}}AVAX{{/code}}, {{code}}SOL{{/code}}, {{code}}NEAR{{/code}}, {{code}}SUI{{/code}}, or {{code}}PLASMA{{/code}}.
+
+== Security &amp; Verification ==
+
+* **Strict domain &amp; input validation:** Only {{code}}https://{{/code}} URLs on {{code}}paymos.io{{/code}} or {{code}}*.paymos.io{{/code}} are permitted, preventing Paymos-branded phishing links. Non-HTTPS schemes, third-party domains, raw or percent-encoded secret keys ({{code}}sk_*{{/code}}, {{code}}rk_*{{/code}}, {{code}}rs_*{{/code}}, {{code}}whsec_*{{/code}}), control/bidirectional override characters, unknown currencies, invalid decimal precisions, and unsupported token/network pairs are rejected fail-closed with a safe error notice.
+* **Zero inline JavaScript:** Output uses {{code}}{{html clean="true" wiki="false"}}{{/code}} with XML-escaped markup, scoped CSS, and {{code}}rel="noopener noreferrer"{{/code}} on external links.
+* **Server-side webhook fulfillment:** Always verify signed Paymos webhooks before granting access or fulfilling orders — see [[Paymos Webhook Verification&gt;&gt;https://paymos.io/docs/webhooks/verify]].
+
+== Resources ==
+
+* [[Paymos Documentation Overview&gt;&gt;https://paymos.io/docs/overview]]
+* [[Supported Currencies and Networks&gt;&gt;https://paymos.io/docs/supported-currencies]]
+* [[Paymos Pricing&gt;&gt;https://paymos.io/pricing]]
+* [[Webhook Signature Verification&gt;&gt;https://paymos.io/docs/webhooks/verify]]
+* [[Source Repository on GitHub&gt;&gt;https://github.com/Paymos-labs/xwiki-paymos]]
+</content>
+</xwikidoc>
